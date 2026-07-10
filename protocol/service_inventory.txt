@@ -1,0 +1,10 @@
+affected
+build
+cancel
+events.subscribe
+hello
+ping
+query
+run
+shutdown
+version
