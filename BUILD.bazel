@@ -1,0 +1,15 @@
+# razel-wire-api/BUILD.bazel — razel building its OWN codec-seam crate. Direct dep: razel-core (its source
+# `use razel_core::Digest`). Multi-file, including a NESTED module dir (src/protocol/generated.rs) — the
+# multi-file staging must preserve that relative layout in the exec root.
+load("//rules/rust:rust.bzl", "rust_library")
+
+rust_library(
+    name = "razel_wire_api",
+    srcs = [
+        "src/lib.rs",  # crate root (listed first)
+        "src/cbor.rs",
+        "src/protocol.rs",
+        "src/protocol/generated.rs",
+    ],
+    deps = ["//razel-core:razel_core"],
+)
